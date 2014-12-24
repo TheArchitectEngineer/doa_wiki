@@ -1,3 +1,6 @@
+IMPORNTANT NOTICE: This pace contains outdated information and is only available for legacy purposes!
+Please visit the Building Darwin page for current information.
+
 ### Getting started with `xnu` on Mac OS X.
 
 Make sure you at least have the following installed:
