@@ -123,3 +123,5 @@ If all goes well, you should be greeted with a `login:` prompt. Type root and pr
 
 ######Debugging Darwin:
 *Coming soon!*
+
+[Back to Home](https://github.com/darwin-on-arm/wiki/wiki)
