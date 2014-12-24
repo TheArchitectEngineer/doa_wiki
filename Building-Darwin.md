@@ -11,13 +11,14 @@ Contributions to improve this guide are welcome and appreciated.
    - Assembling a bootable darwin image
    - Basic boot and debug procedures
 
-#####Step 1: Getting the build environment ready
+####Step 1: Getting the build environment ready
 Before we can jump in and start building things, we must first get the build environment ready.
 
 ######Setup on Mac OSX: (Work in progress)
 1. Install Xcode and the iOS SDK.
 2. Install Mac Ports. Follow the instructions on their website: https://www.macports.org/
 3. Install git and image3maker. To install git and image3maker, run the following commands:
+
     ```
     mkdir -p ~/Projects/DarwinARM/Work; cd ~/Projects/DarwinARM/Work
     git clone https://github.com/darwin-on-arm/image3maker.git
@@ -48,7 +49,7 @@ Before we can jump in and start building things, we must first get the build env
 
 You should now have all of the tools necessary to proceed to the next step: Retrieving source code for the kernel and bootloader.
 
-#####Step 2: Retrieving source code for the kernel and bootloader
+####Step 2: Retrieving source code for the kernel and bootloader
 
 Run the following commands:
 
@@ -57,7 +58,7 @@ git clone https://github.com/darwin-on-arm/xnu.git
 git clone https://github.com/darwin-on-arm/GenericBooter.git
 ```
 
-#####Step 3: Cross compiling the kernel
+####Step 3: Cross compiling the kernel
 Depending on the desired build target, these steps may vary. 
 For now, we will assume that the RealView Platform Builder A8 (armpba8) is our target.
 A full list of other supported platforms can be found in the `machine_configuration` file within the kernel's source directory. We will also assume to build a debug kernel for development purposes.
@@ -67,7 +68,7 @@ To build the the kernel, run the following commands:
 cd xnu; make TARGET_CONFIGS="debug arm armpba8" NO_DTRACE_SYMS=YES; cd ..
 ```
 
-#####Step 4: Building a bootable Darwin image
+####Step 4: Building a bootable Darwin image
 As with the previous step, this step may vary depending on the desired build target. 
 For platforms that support U-Boot or are emulated via qemu, follow the steps listed below.
 Steps for other platforms such as the iPhone 4 that don't require GenericBooter are comming soon.
@@ -97,22 +98,24 @@ Steps for other platforms such as the iPhone 4 that don't require GenericBooter 
 ######On Mac OSX: (Work in progress)
    *Coming soon!*
 
-#####Step 5: Basic boot and debug procedures
+####Step 5: Basic boot and debug procedures
 ######Booting Darwin:
 - If you are booting Darwin via qemu, run the following command:
-```
+
+   ```
     qemu-system-arm -s -S -machine realview-pb-a8 -m 512 \
     -kernel GenericBooter/uImage \
     -append "rd=md0 debug=0x16e serial=3 -v symbolicate_panics=1" \
     -serial stdio`
-```
+   ```
 - If you are booting Darwin from u-boot, format the first partition of your SD card, place your uImage into that partition, and run the following commands at the U-Boot prompt:
-```
-# Assuming that you are booting Darwin on a Beaglebone/Beaglebone Black (load addr: 0x84000000):
-fatload mmc 0 0x84000000 /uImage
-setenv bootargs rd=md0 debug=0x16e serial=3 -v symbolicate_panics=1
-bootm 0x84000000
-```
+
+   ```
+    # Assuming that you are booting Darwin on a Beaglebone/Beaglebone Black (load addr: 0x84000000):
+    fatload mmc 0 0x84000000 /uImage
+    setenv bootargs rd=md0 debug=0x16e serial=3 -v symbolicate_panics=1
+    bootm 0x84000000
+   ```
 - If you are booting darwin on an A4-based device (i.e: Apple iPhone 4), run the following commands:
 *Coming soon!*
 
