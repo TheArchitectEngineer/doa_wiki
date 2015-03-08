@@ -62,6 +62,7 @@
    Then we need to mount our preexisting ramdisk using the `open` command:
 
    `sudo open ./ramdisk/ramdisk.dmg`
+
    A new finder window should pop up displaying the filesystem of our preexisting ramdisk.
 
    Finally, we can copy over the contents from our preexisting ramdisk to our new ramdisk. To accomplish this, click inside of the preexisting ramdisk's finder folder and press command-a, then while holding down the mouse drag the selected folders over to the new window.
