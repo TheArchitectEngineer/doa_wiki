@@ -1,7 +1,7 @@
 # How to create a new ramdisk image
 
 ## On Linux:
-* First, we need to install all necessary tools that will be used to create and manipulate out ramdisk image:
+* First, we need to install all necessary tools that will be used to create and manipulate our ramdisk image:
 
    `sudo apt-get install hfsplus hfsprogs`
 
