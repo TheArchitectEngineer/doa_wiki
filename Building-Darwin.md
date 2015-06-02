@@ -39,7 +39,7 @@ Before we can jump in and start building things, we must first get the build env
     uuid-dev libssl-dev libblocksruntime-dev libc6-dev-i386 \
     gcc-multilib build-essential flex tcsh bison automake autogen libtool
     cd darwin-sdk; dpkg-buildpackage -uc -B; cd ..
-    dpkg -i darwin-sdk_*.deb
+    sudo dpkg -i darwin-sdk_*.deb
     
     # For other distros, install all equivelent packages that are
     # listed above and run the following:
