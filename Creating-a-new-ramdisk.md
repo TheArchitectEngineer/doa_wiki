@@ -43,7 +43,7 @@
 
 * First, we will use the `hdiutil` utility to create a raw 32MB ramdisk image formatted as `hfs+`:
    ```
-   hdiutil create ./ramdisk_new.dmg -type UDIF -size 32m -fs JHFS+ -volname "Ramdisk"
+   hdiutil create -size 32m -type UDIF -fs JHFS+ -volname "Ramdisk" ./ramdisk_new.dmg
    ```
 
 * Next, we can mount the image using the `open` command:
@@ -76,4 +76,3 @@
    ```
 
   To use your newly created `Ramdisk.img3` file, place it under the `images` directory within GenericBooter and rebuild it.
-
