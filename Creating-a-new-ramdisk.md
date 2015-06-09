@@ -8,7 +8,7 @@
 * Next, we will use the `dd` utility to create a raw 32MB ramdisk image and format that image as `hfs+`:
 
    ```
-   dd if=/dev/zero of=./ramdisk.dmg bs=1M count=32
+   dd if=/dev/zero of=./ramdisk_new.dmg bs=1M count=32
    mkfs.hfsplus ./ramdisk_new.dmg
    ```
 
