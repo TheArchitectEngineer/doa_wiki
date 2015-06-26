@@ -37,7 +37,8 @@ Before we can jump in and start building things, we must first get the build env
     # If you are on Debian, Ubuntu or Mint:
     sudo apt-get install dpkg-dev devscripts debhelper clang-3.4 llvm-dev \
     uuid-dev libssl-dev libblocksruntime-dev libc6-dev-i386 \
-    gcc-multilib build-essential flex tcsh bison automake autogen libtool
+    gcc-multilib build-essential flex tcsh bison automake \ 
+    autogen libtool gobjc libdb-dev
     cd darwin-sdk; dpkg-buildpackage -uc -B; cd ..
     sudo dpkg -i darwin-sdk_*.deb
     
