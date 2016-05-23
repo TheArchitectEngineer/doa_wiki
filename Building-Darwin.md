@@ -126,7 +126,7 @@ Steps for other platforms such as the iPhone 4 that don't require GenericBooter 
     qemu-system-arm -s -S -machine realview-pb-a8 -m 512 \
     -kernel GenericBooter/uImage \
     -append "rd=md0 debug=0x16e serial=3 -v symbolicate_panics=1" \
-    -serial stdio`
+    -serial stdio
    ```
 - If you are booting Darwin from u-boot, format the first partition of your SD card, place your uImage into that partition, and run the following commands at the U-Boot prompt:
 
