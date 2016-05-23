@@ -75,20 +75,26 @@ For platforms that support U-Boot or are emulated via qemu, follow the steps lis
 Steps for other platforms such as the iPhone 4 that don't require GenericBooter are comming soon.
 
 ######On Linux:
+
    * You need the Apple device tree compiler.
        edit the `Makefile` and change `DESTDIR =` with a destination path. then run the commands:
+
    ```
    git clone https://github.com/darwin-on-arm/dtc-AppleDeviceTree.git
    cd dtc-AppleDeviceTree; make; sudo make install; cd ..
    ```
+
        once done add the destination path `bin` folder to your `PATH` environment variable
    * In order to build the bootloader, you need a few things:
+
    ```
    git clone https://github.com/darwin-on-arm/ramdisk.git
    git clone https://github.com/darwin-on-arm/DeviceTrees.git
    cd DeviceTrees; make; cd ..
    ```
+
    * To build the bootloader, run the following commands:
+
    ```
    cd GenericBooter
    make menuconfig
