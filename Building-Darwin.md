@@ -46,7 +46,7 @@ Before we can jump in and start building things, we must first get the build env
     # listed above and run the following:
     cd darwin-sdk; sudo make install; cd ..
     ```
-2. Install the linaro bare metal toolchain: http://www.linaro.org/downloads/ Unpack it and add it to your PATH environment variable.
+2. Install the linaro bare metal toolchain: http://www.linaro.org/downloads/ Unpack it and add it to your `PATH` environment variable or install the `arm-none-eabi` toolchain from apt-get if on Debian, Ubuntu or Mint.
 
 You should now have all of the tools necessary to proceed to the next step: Retrieving source code for the kernel and bootloader.
 
@@ -75,18 +75,31 @@ For platforms that support U-Boot or are emulated via qemu, follow the steps lis
 Steps for other platforms such as the iPhone 4 that don't require GenericBooter are comming soon.
 
 ######On Linux:
+   * You need the Apple device tree compiler.
+       edit the `Makefile` and change `DESTDIR =` with a destination path. then run the commands:
+   ```
+   git clone https://github.com/darwin-on-arm/dtc-AppleDeviceTree.git
+   cd dtc-AppleDeviceTree; make; sudo make install; cd ..
+   ```
+       once done add the destination path `bin` folder to your `PATH` environment variable
+   * In order to build the bootloader, you need a few things:
+   ```
+   git clone https://github.com/darwin-on-arm/ramdisk.git
+   git clone https://github.com/darwin-on-arm/DeviceTrees.git
+   cd DeviceTrees; make; cd ..
+   ```
    * To build the bootloader, run the following commands:
    ```
    cd GenericBooter
    make menuconfig
    # Make sure "Cortex-A8" is selected for ARM processor target
    # Make sure "ARM RealView" is selected for ARM board target
-   # Make sure "XML device tree" is selected for Device tree style
+   # Make sure "iOS-compatible flattened device tree" is selected for Device tree style
    
    # Create kernel IMG3
    image3maker -t krnl -f ../xnu/BUILD/obj/*/mach_kernel -o images/Mach.img3
    # Create device tree IMG3
-   image3maker -t xmdt -f ../DeviceTrees/armpba8.* -o images/DeviceTree.img3
+   image3maker -t dtre -f ../DeviceTrees/RealView.devicetree -o images/DeviceTree.img3
    # Create ramdisk IMG3
    image3maker -t rdsk -f ../ramdisk/ramdisk.dmg -o images/Ramdisk.img3
    # Cross-compile the bootloader
