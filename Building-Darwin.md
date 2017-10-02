@@ -50,7 +50,7 @@ Before we can jump in and start building things, we must first get the build env
 
 You should now have all of the tools necessary to proceed to the next step: Retrieving source code for the kernel and bootloader.
 
-####Step 2: Retrieving source code for the kernel and bootloader
+#### Step 2: Retrieving source code for the kernel and bootloader
 
 Run the following commands:
 
@@ -59,7 +59,7 @@ git clone https://github.com/darwin-on-arm/xnu.git
 git clone https://github.com/darwin-on-arm/GenericBooter.git
 ```
 
-####Step 3: Cross compiling the kernel
+#### Step 3: Cross compiling the kernel
 Depending on the desired build target, these steps may vary. 
 For now, we will assume that the RealView Platform Builder A8 (armpba8) is our target.
 A full list of other supported platforms can be found in the `machine_configuration` file within the kernel's source directory. We will also assume to build a debug kernel for development purposes.
