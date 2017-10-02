@@ -1,9 +1,9 @@
 # Darwin Build Guide
 
-######Note: This guide is a work-in-progress and *will* contain incomplete information.
+###### Note: This guide is a work-in-progress and *will* contain incomplete information.
 Contributions to improve this guide are welcome and appreciated.
 
-######This guide will cover the following steps:
+###### This guide will cover the following steps:
 
    - Getting the build environment ready
    - Retrieving source code for the kernel and bootloader
@@ -11,10 +11,10 @@ Contributions to improve this guide are welcome and appreciated.
    - Assembling a bootable darwin image
    - Basic boot and debug procedures
 
-####Step 1: Getting the build environment ready
+#### Step 1: Getting the build environment ready
 Before we can jump in and start building things, we must first get the build environment ready.
 
-######Setup on Mac OSX: (Work in progress)
+###### Setup on Mac OSX: (Work in progress)
 1. Install Xcode and the iOS SDK.
 2. Install Mac Ports. Follow the instructions on their website: https://www.macports.org/
 3. Install git and image3maker. To install git and image3maker, run the following commands:
@@ -27,7 +27,7 @@ Before we can jump in and start building things, we must first get the build env
     sudo port install git
     ```
     
-######Setup on Linux:
+###### Setup on Linux:
 1. Install the Darwin SDK. To install the darwin SDK, run the following commands:
     ```
     sudo apt-get install git-core qemu-system-arm
@@ -69,12 +69,12 @@ To build the the kernel, run the following commands:
 cd xnu; make TARGET_CONFIGS="debug arm armpba8" NO_DTRACE_SYMS=YES; cd ..
 ```
 
-####Step 4: Building a bootable Darwin image
+#### Step 4: Building a bootable Darwin image
 As with the previous step, this step may vary depending on the desired build target. 
 For platforms that support U-Boot or are emulated via qemu, follow the steps listed below.
 Steps for other platforms such as the iPhone 4 that don't require GenericBooter are comming soon.
 
-######On Linux:
+###### On Linux:
 
    * You need the Apple device tree compiler.
        edit the `Makefile` and change `DESTDIR =` with a destination path. then run the commands:
@@ -115,11 +115,11 @@ Steps for other platforms such as the iPhone 4 that don't require GenericBooter 
    
    If you've followed these steps successfully, you should now have a bootable uImage file.
 
-######On Mac OSX: (Work in progress)
+###### On Mac OSX: (Work in progress)
    *Coming soon!*
 
-####Step 5: Basic boot and debug procedures
-######Booting Darwin:
+#### Step 5: Basic boot and debug procedures
+###### Booting Darwin:
 - If you are booting Darwin via qemu, run the following command:
 
    ```
@@ -141,7 +141,7 @@ Steps for other platforms such as the iPhone 4 that don't require GenericBooter 
 
 If all goes well, you should be greeted with a `login:` prompt. Type root and press enter to gain access to the bash shell. If you encounter a problem, read over the guide once more to ensure that you haven't overlooked anything. If the problem still persists, open an issue report and we will see what we can do for you.
 
-######Debugging Darwin:
+###### Debugging Darwin:
 *Coming soon!*
 
 [Back to Home](https://github.com/darwin-on-arm/wiki/wiki)
